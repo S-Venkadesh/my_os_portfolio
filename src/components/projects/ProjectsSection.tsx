@@ -13,7 +13,7 @@ export const ProjectsSection: React.FC = () => {
   const [isGridModalOpen, setIsGridModalOpen] = useState(false);
   const [caseStudy, setCaseStudy] = useState<Project | null>(null);
 
-  const categories = ['ALL', 'WIDGET', 'ENGINE', 'REAL-TIME', 'ACCESSIBILITY', 'SECURITY', 'DESIGN_SYSTEM'];
+  const categories = ['ALL', ...new Set(projectsData.map((p) => p.category))];
 
   const filteredProjects = selectedCategory === 'ALL'
     ? projectsData
