@@ -121,7 +121,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
             {/* [GITHUB_REPOS] */}
             <a
-              href="https://github.com/venkadesh"
+              href="https://github.com/S-Venkadesh"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => soundFx.playClick()}
