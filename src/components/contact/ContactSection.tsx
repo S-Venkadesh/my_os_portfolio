@@ -108,7 +108,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
             {/* [LINKEDIN_PROFILE] */}
             <a
-              href="https://www.linkedin.com/in/venkadesh-s"
+              href="https://www.linkedin.com/in/venkadesh-s-sakthivel/"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => soundFx.playClick()}
