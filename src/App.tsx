@@ -14,8 +14,8 @@ import { ResumeModal } from './components/ui/ResumeModal';
 import { PageBuilderModal } from './components/projects/PageBuilderModal';
 import { soundFx } from './utils/sound';
 
-const LINKEDIN_URL = 'https://www.linkedin.com/in/venkadesh-s';
-const GITHUB_URL = 'https://github.com/venkadesh';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/venkadesh-s-sakthivel/';
+const GITHUB_URL = 'https://github.com/S-Venkadesh';
 
 // Section commands and their aliases
 const sectionCommands: Record<string, string> = {
