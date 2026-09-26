@@ -1,5 +1,5 @@
 // Mission log / case-study content.
-// Every figure marked [METRIC] is a placeholder: replace it with a number you can defend in an interview, or delete the line.
+// Results and metrics come from public/Venkadesh-Sakthivel-Resume.pdf. Only add numbers you can defend in an interview.
 
 export interface Project {
   id: string;
@@ -15,7 +15,7 @@ export interface Project {
   approach: string[];
   result: string;
   metrics: { label: string; value: string }[];
-  category: 'WIDGET' | 'ENGINE' | 'REAL-TIME' | 'ACCESSIBILITY' | 'SECURITY' | 'DESIGN_SYSTEM';
+  category: 'WIDGET' | 'ENGINE' | 'PERFORMANCE' | 'ACCESSIBILITY' | 'DESIGN_SYSTEM';
   hasInteractiveDemo?: boolean;
 }
 
@@ -23,144 +23,181 @@ export const projectsData: Project[] = [
   {
     id: 'proj-01',
     mission: 'MISSION_01',
-    title: 'Proactive Webchat Campaigns',
-    codename: 'PROJECT_AEGIS',
-    role: 'Frontend Engineer',
+    title: 'Pre-Chat Form Auto-fill',
+    codename: 'PROJECT_CIPHER_VAULT',
+    role: 'Senior Frontend Developer',
     org: 'Freshworks',
-    focus: ['CAMPAIGN MIGRATION', 'TRIGGER ENGINE', 'JWT PREFILL'],
-    tech: ['React', 'TypeScript', 'JavaScript', 'JWT', 'REST APIs', 'Framer Motion'],
+    focus: ['JWT PREFILL', 'FORM VALIDATION', 'ONBOARDING'],
+    tech: ['React', 'TypeScript', 'JWT', 'REST APIs'],
     category: 'WIDGET',
-    summary: 'Migrated and rebuilt Proactive Webchat Campaigns: campaign migration, widget integration, dynamic pre-chat forms, JWT prefill, API integrations and edge-case handling.',
-    problem: 'Proactive campaigns ran on a legacy engine that had to be moved into the new widget without disrupting live customer campaigns.',
+    summary: 'Designed and implemented pre-chat form auto-fill using the JWT authentication payload, so known customers can start a chat without retyping their details.',
+    problem: 'Customers had to type in details the business already knew before they could start a chat.',
     approach: [
-      'Built a campaign migration path that kept existing campaigns running across tenants.',
-      'Built a trigger engine that shows contextual proactive popups based on visitor behavior and URL paths.',
-      'Integrated JWT prefill so known visitors are identified without being asked again.',
-      'Added fallback handling and offline queues for campaign delivery.'
+      'Read customer details from the JWT authentication payload and prefilled the matching form fields.',
+      'Kept control over which prefilled fields stay editable.',
+      'Handled edge cases for anonymous visitors and missing or partial payload data.'
     ],
-    result: '[METRIC] conversion change after migration.',
+    result: 'Improved onboarding efficiency by ~30% and reduced manual user input.',
     metrics: [
-      { label: 'CONVERSION', value: '[METRIC]' },
-      { label: 'DELIVERY', value: '[METRIC]' }
+      { label: 'ONBOARDING EFFICIENCY', value: '~30%' }
     ]
   },
   {
     id: 'proj-02',
     mission: 'MISSION_02',
-    title: 'Page Builder Grid Layout Engine',
-    codename: 'PROJECT_FRAMEWORK_X',
-    role: 'Senior Frontend Engineer',
-    org: 'Kissflow',
-    focus: ['DRAG & DROP', 'COLLISION DETECTION', 'WIDGET TREE'],
-    tech: ['React', 'TypeScript', 'State Management', 'Grid Engine', 'CSS Grid'],
-    category: 'ENGINE',
-    hasInteractiveDemo: true,
-    summary: 'Built a custom drag-and-drop grid for the low-code page builder with collision detection, resizing, widget movement and widget tree updates.',
-    problem: 'The low-code page builder needed a responsive 12-column layout where users could drag, drop, resize and nest widgets without layouts breaking.',
+    title: 'Proactive Webchat Campaigns',
+    codename: 'PROJECT_AEGIS',
+    role: 'Senior Frontend Developer',
+    org: 'Freshworks',
+    focus: ['PLATFORM MIGRATION', 'END-TO-END OWNERSHIP', 'PRODUCTION ROLLOUT'],
+    tech: ['React', 'TypeScript', 'JavaScript', 'REST APIs'],
+    category: 'WIDGET',
+    summary: 'Led the end-to-end development and rollout of Proactive Webchat Campaigns as part of a large-scale migration from a legacy platform to Freshdesk.',
+    problem: 'Proactive campaigns lived on a legacy platform and had to move to Freshdesk as part of a large-scale migration, without disrupting customers.',
     approach: [
-      'Built a 2D grid positioning engine with collision detection for moving and resizing widgets.',
-      'Kept the widget tree in sync with layout changes, including nested drag and drop.',
-      'Added responsive breakpoints so the canvas previews the layout at different widths.',
-      'Serialized layouts to JSON specs for saving and server hydration.'
+      'Owned the technical implementation of campaigns in the new platform.',
+      'Integrated campaigns with the chat widget and backend APIs.',
+      'Drove production delivery and rollout.'
     ],
-    result: 'Recognized with the Rockstar Performer Award for the Page Builder work.',
+    result: 'Delivered Proactive Webchat Campaigns end to end as part of the Freshdesk migration.',
     metrics: [
-      { label: 'RENDER', value: '[METRIC]' },
-      { label: 'NODE CAPACITY', value: '[METRIC]' }
+      { label: 'OWNERSHIP', value: 'END-TO-END' }
     ]
   },
   {
     id: 'proj-03',
     mission: 'MISSION_03',
-    title: 'Real-Time Widget Experience',
+    title: 'Chatbot File Attachments & Response Time Previews',
     codename: 'PROJECT_PULSE_NET',
-    role: 'Frontend Engineer',
+    role: 'Senior Frontend Developer',
     org: 'Freshworks',
-    focus: ['WEBSOCKET LIFECYCLE', 'RECONNECTION', 'OFFLINE STATES'],
-    tech: ['WebSocket', 'JavaScript', 'React', 'TypeScript', 'REST APIs'],
-    category: 'REAL-TIME',
-    summary: 'Worked on real-time chat communication: connection lifecycle, reconnection with backoff, online/offline states and API fallback behavior.',
-    problem: 'Chat connections drop on unstable networks and restrictive firewalls, and customers still expect messages to arrive in order and on time.',
+    focus: ['SECURE UPLOADS', 'HISTORICAL CHAT DATA', 'SLA TRANSPARENCY'],
+    tech: ['React', 'TypeScript', 'JavaScript', 'REST APIs'],
+    category: 'WIDGET',
+    summary: 'Built chatbot file attachments for document-driven conversations, and an automated agent response time system that previews expected wait times to customers.',
+    problem: 'Chatbot conversations could not handle documents, and customers had no idea how long they would wait for an agent.',
     approach: [
-      'Worked on heartbeat and auto-reconnect handling with exponential backoff.',
-      'Rendered outgoing messages optimistically while waiting for server acknowledgement.',
-      'Handled online/offline transitions so the UI reflects the real connection state.',
-      'Fell back to API polling when WebSocket connections are blocked.'
+      'Developed secure file uploads inside chatbot conversations.',
+      'Calculated agent response times automatically from historical chat data.',
+      'Showed real-time response time previews to customers in the widget.'
     ],
-    result: '[METRIC] improvement in reconnection or message reliability.',
-    metrics: [
-      { label: 'RECOVERY', value: '[METRIC]' },
-      { label: 'RELIABILITY', value: '[METRIC]' }
-    ]
+    result: 'Enabled document-driven chatbot workflows and made SLA expectations visible to customers.',
+    metrics: []
   },
   {
     id: 'proj-04',
     mission: 'MISSION_04',
-    title: 'Accessibility Across Products',
+    title: 'Accessibility Certification',
     codename: 'PROJECT_SENTINEL',
-    role: 'Frontend Engineer',
-    org: 'Kissflow / Freshworks',
-    focus: ['KEYBOARD NAVIGATION', 'SCREEN READERS', 'ARIA'],
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'ARIA', 'WCAG 2.1 AA', 'Screen Readers'],
+    role: 'Senior Frontend Developer',
+    org: 'Freshworks',
+    focus: ['WCAG', 'AI-ASSISTED DELIVERY', 'CUSTOMER ONBOARDING'],
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'ARIA', 'WCAG', 'AI-assisted Development'],
     category: 'ACCESSIBILITY',
-    summary: 'Improved accessibility across enterprise frontends: keyboard navigation, screen-reader support, ARIA focus management and accessible form controls.',
-    problem: 'Enterprise customers need products that work with keyboards and assistive technology, and the existing widgets were not built for it.',
+    summary: 'Delivered comprehensive accessibility support within one month using AI-assisted development, achieving WCAG/WPAT certification.',
+    problem: 'Customers could not be onboarded until the product met accessibility certification requirements.',
     approach: [
-      'Added focus management and focus traps for layered modals and flyouts.',
-      'Rewrote non-semantic widgets with proper ARIA roles and live-region updates.',
-      'Tested with screen readers to find and fix real usage problems.'
+      'Audited the product against WCAG requirements.',
+      'Used AI-assisted development to deliver fixes across the product quickly.',
+      'Added keyboard navigation, screen-reader support and focus management.'
     ],
-    result: 'Keyboard and screen-reader support on primary customer-facing surfaces, targeting WCAG 2.1 AA.',
+    result: 'Achieved WCAG/WPAT certification within one month and enabled customer onboarding.',
     metrics: [
-      { label: 'STANDARD', value: 'WCAG 2.1 AA' },
-      { label: 'COVERAGE', value: '[METRIC]' }
+      { label: 'CERTIFICATION', value: 'WCAG/WPAT' },
+      { label: 'DELIVERED IN', value: '1 MONTH' }
     ]
   },
   {
     id: 'proj-05',
     mission: 'MISSION_05',
-    title: 'Pre-Chat Form System',
-    codename: 'PROJECT_CIPHER_VAULT',
-    role: 'Frontend Engineer',
-    org: 'Freshworks',
-    focus: ['JWT PREFILL', 'FORM VALIDATION', 'ACCESSIBILITY'],
-    tech: ['React', 'TypeScript', 'JWT', 'REST APIs'],
-    category: 'SECURITY',
-    summary: 'Owned pre-chat form behavior: JWT-based prefill, widget lifecycle transitions, session continuity and edge cases for anonymous visitors.',
-    problem: 'Customers had to type in details the business already knew before they could start a chat.',
+    title: 'Page Builder Grid Layout Engine',
+    codename: 'PROJECT_FRAMEWORK_X',
+    role: 'Senior Software Engineer, Frontend',
+    org: 'Kissflow',
+    focus: ['DRAG & DROP', 'COLLISION DETECTION', 'WIDGET TREE'],
+    tech: ['React', 'TypeScript', 'State Management', 'Grid Engine', 'CSS Grid'],
+    category: 'ENGINE',
+    hasInteractiveDemo: true,
+    summary: 'Led development of the grid layout page builder, with custom drag-and-drop collision detection, a widget tree view, copy-paste, conditional visibility and page-level variables.',
+    problem: 'Building pages in the low-code platform was slow and needed JavaScript, which kept non-IT users from building applications themselves.',
     approach: [
-      'Prefilled fields from JWT payload data, with controls for which fields stay editable.',
-      'Handled token refresh and authenticated transitions without visible flicker.',
-      'Fixed race conditions between widget script loading and customer authentication tokens.',
-      'Kept sessions consistent across reloads and page transitions.'
+      'Built the grid layout system from scratch with custom drag-and-drop collision detection for moving and resizing widgets.',
+      'Engineered a drag-and-drop widget tree view with context menu support (copy, paste, delete).',
+      'Implemented copy-paste in the page builder area within a single day.',
+      'Added no-code conditional visibility to replace JS logic for showing and hiding widgets.',
+      'Added local page-level variables with multiple data types for scoped logic across events and components.'
     ],
-    result: '[METRIC] reduction in manual customer input.',
+    result: 'Reduced layout configuration time by 50%, design time by 30%, layout creation time by 70% and JS usage by 40%.',
     metrics: [
-      { label: 'MANUAL INPUT', value: '[METRIC]' },
-      { label: 'DROPOFF', value: '[METRIC]' }
+      { label: 'LAYOUT CONFIG TIME', value: '-50%' },
+      { label: 'DESIGN TIME', value: '-30%' },
+      { label: 'LAYOUT CREATION', value: '-70%' },
+      { label: 'JS USAGE', value: '-40%' }
     ]
   },
   {
     id: 'proj-06',
     mission: 'MISSION_06',
-    title: 'Reusable Component System',
-    codename: 'PROJECT_FOUNDRY_UI',
-    role: 'Frontend Engineer',
+    title: 'React Query Architecture Refactor',
+    codename: 'PROJECT_FLUX_CORE',
+    role: 'Senior Software Engineer, Frontend',
     org: 'Kissflow',
-    focus: ['DESIGN SYSTEM', 'COMPONENT API', 'DOCUMENTATION'],
-    tech: ['React', 'Design Systems', 'Component Architecture', 'Storybook'],
-    category: 'DESIGN_SYSTEM',
-    summary: 'Built and maintained a shared component library used across multiple products, with consistent APIs, tokenized styling and accessibility built in.',
-    problem: 'Product teams were rebuilding the same UI patterns with inconsistent behavior and styling.',
+    focus: ['DATA FETCHING', 'CACHING', 'CORE ARCHITECTURE'],
+    tech: ['React', 'TypeScript', 'React Query (TanStack)', 'REST APIs'],
+    category: 'PERFORMANCE',
+    summary: 'Refactored core application architecture onto React Query (TanStack) for data fetching and caching.',
+    problem: 'Core data flows were slowing the app down.',
     approach: [
-      'Built atomic and compound components with typed props and Storybook documentation.',
-      'Mapped design tokens from design files into code.',
-      'Worked with product squads to adopt shared components in place of one-off UI.'
+      'Moved server-state handling onto React Query (TanStack).',
+      'Took end-to-end ownership of the page module, including the data model.',
+      'Shared the approach with the team through technical presentations on TanStack Query.'
     ],
-    result: '[METRIC] shared components adopted across [METRIC] product teams.',
+    result: 'Improved app speed and data performance by 50%.',
     metrics: [
-      { label: 'COMPONENTS', value: '[METRIC]' },
-      { label: 'ADOPTION', value: '[METRIC]' }
+      { label: 'DATA PERFORMANCE', value: '+50%' }
+    ]
+  },
+  {
+    id: 'proj-07',
+    mission: 'MISSION_07',
+    title: 'Design System & Chart Component',
+    codename: 'PROJECT_FOUNDRY_UI',
+    role: 'Senior Software Engineer, Frontend',
+    org: 'Kissflow',
+    focus: ['DESIGN SYSTEM', 'STORYBOOK', 'APACHE ECHARTS'],
+    tech: ['React', 'Storybook', 'Apache ECharts', 'Component Architecture'],
+    category: 'DESIGN_SYSTEM',
+    summary: 'Built and maintained a scalable design system in Storybook, and an extendable chart component with Apache ECharts for reporting features.',
+    problem: 'Teams were rebuilding the same UI with inconsistent results, and charts looked and behaved differently across reporting features.',
+    approach: [
+      'Built reusable components documented in Storybook for use across products.',
+      'Developed an extendable chart component with Apache ECharts.',
+      'Standardized components used across multiple Kissflow products.'
+    ],
+    result: 'Increased UI consistency by 60% and cut dev time across teams.',
+    metrics: [
+      { label: 'UI CONSISTENCY', value: '+60%' }
+    ]
+  },
+  {
+    id: 'proj-08',
+    mission: 'MISSION_08',
+    title: 'Right-to-Left (RTL) Language Support',
+    codename: 'PROJECT_MIRROR',
+    role: 'Senior Software Engineer, Frontend',
+    org: 'Kissflow',
+    focus: ['RTL LAYOUTS', 'INTERNATIONALIZATION', 'PRODUCT-WIDE'],
+    tech: ['React', 'CSS', 'Internationalization'],
+    category: 'ACCESSIBILITY',
+    summary: 'Implemented right-to-left language support across the entire product.',
+    problem: 'The product could not serve users of right-to-left languages.',
+    approach: [
+      'Added RTL layout support across the entire product.'
+    ],
+    result: 'Enabled 2 new languages, expanding the potential user base by an estimated 1000+ users.',
+    metrics: [
+      { label: 'NEW LANGUAGES', value: '2' },
+      { label: 'POTENTIAL USERS', value: '1000+' }
     ]
   }
 ];
