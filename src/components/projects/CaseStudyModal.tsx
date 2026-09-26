@@ -97,14 +97,14 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
 
           <Panel label="RESULT" accent="text-[#00FF66]">
             <p className="text-slate-100">{project.result}</p>
-            <div className="mt-3 flex flex-wrap gap-5">
+            {project.metrics.length > 0 && <div className="mt-3 flex flex-wrap gap-5">
               {project.metrics.map((m) => (
                 <div key={m.label} className="flex flex-col">
                   <span className="text-[9px] text-slate-500 tracking-wider">{m.label}</span>
                   <span className="text-sm font-bold text-[#00FF66]">{m.value}</span>
                 </div>
               ))}
-            </div>
+            </div>}
           </Panel>
         </div>
       </motion.div>
