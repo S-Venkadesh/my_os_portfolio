@@ -1,3 +1,5 @@
+// Source of truth: public/Venkadesh-Sakthivel-Resume.pdf (see src/data/resumeData.ts).
+
 export interface ExperienceMission {
   id: string;
   role: string;
@@ -26,37 +28,36 @@ export interface AchievementItem {
 export const missionsData: ExperienceMission[] = [
   {
     id: 'mission-freshworks',
-    role: 'Senior Frontend Engineer',
+    role: 'Senior Frontend Developer',
     company: 'Freshworks',
-    department: 'Customer Engagement Platform / Chat & Messaging Widget',
-    period: '2024 — PRESENT',
-    location: 'Chennai, India (Hybrid)',
+    department: 'Channels / Web Chat & Messaging',
+    period: 'OCT 2025 — PRESENT',
+    location: 'Chennai, India',
     status: 'ACTIVE_DEPLOYMENT',
-    highlights: ['Web Chat Widget', 'Proactive Campaigns', 'Real-time Systems', 'Accessibility', 'AI-assisted Development'],
-    focusSummary: 'Spearheading chatbot & customer-facing widget experiences, proactive campaigns, real-time streaming UI, enterprise accessibility, production debugging, and AI-assisted development pipelines.',
+    highlights: ['Pre-chat Form Auto-fill', 'Chatbot File Attachments', 'Agent Response Time Previews', 'Proactive Webchat Campaigns', 'Accessibility (WCAG)'],
+    focusSummary: 'Building customer-facing chat experiences for the Channels product: pre-chat forms, chatbot workflows, proactive campaigns, accessibility and stable releases, using AI-assisted development.',
     responsibilities: [
-      'Architecting and shipping production frontend features for customer-facing chat and messaging.',
-      'Designing state synchronization across WebSocket connections with offline resilience.',
-      'Refactoring high-traffic widget surfaces to comply with WCAG 2.1 AA accessibility and strict keyboard navigation standards.',
-      'Collaborating cross-functionally with product, backend, design, and QA squads to drive end-to-end release ownership and post-launch monitoring.',
-      'Bringing AI-assisted engineering workflows (Cursor, Claude Code) into the frontend squad.'
+      'Ensuring a stable release for the Channels product through critical bug resolution.',
+      'Developed the chatbot file attachment feature, enabling secure file uploads and supporting document-driven conversational workflows.',
+      'Engineered an automated agent response time calculation system using historical chat data, showing real-time response time previews to users and improving transparency around SLA expectations.',
+      'Owning technical implementation, integration and production delivery for the Proactive Webchat Campaigns migration.'
     ],
     keyWins: [
-      'Migrated the legacy proactive campaign engine to React ([METRIC] conversion change).',
-      'Reduced initial widget bundle size by [METRIC] with dynamic imports and lazy loading.',
-      'Resolved complex distributed race conditions in JWT pre-auth lifecycle.'
+      'Designed and implemented pre-chat form auto-fill using the JWT authentication payload, improving onboarding efficiency by ~30% and reducing manual user input.',
+      'Led the end-to-end development and rollout of Proactive Webchat Campaigns as part of a large-scale migration from a legacy platform to Freshdesk.',
+      'Delivered comprehensive accessibility support within one month using AI-assisted development, achieving WCAG/WPAT certification and enabling customer onboarding.'
     ],
-    techStack: ['React', 'TypeScript', 'WebSocket', 'REST APIs', 'JWT', 'Framer Motion', 'Vite', 'Tailwind CSS']
+    techStack: ['React', 'TypeScript', 'JavaScript', 'JWT', 'REST APIs', 'Accessibility (WCAG)', 'AI-assisted Development']
   },
   {
     id: 'mission-kissflow',
-    role: 'Frontend Engineer / Senior Software Engineer',
+    role: 'Senior Software Engineer, Frontend',
     company: 'Kissflow',
     department: 'Low-Code / No-Code Application Platform',
-    period: 'PREVIOUS TENURE (4+ YEARS)',
+    period: 'MAY 2021 — OCT 2025 (4+ YEARS)',
     location: 'Chennai, India',
     status: 'COMPLETED_MISSION',
-    highlights: ['Page Builder', 'Grid Layout Engine', 'Drag & Drop', 'Design System', 'Low-code Platform'],
+    highlights: ['Page Builder', 'Grid Layout Engine', 'Drag & Drop', 'Design System', 'React Query Architecture', 'RTL Support'],
     focusSummary: 'Building and scaling complex frontend experiences for a low-code application platform, with a focus on visual page building, drag-and-drop interactions, reusable components, layout systems, and frontend architecture.',
     responsibilities: [
       'Architecting and developing scalable frontend experiences for the Page Builder and low-code platform.',
@@ -67,62 +68,56 @@ export const missionsData: ExperienceMission[] = [
       'Supporting the evolution of the low-code platform by translating complex product requirements into intuitive visual interactions.'
     ],
     keyWins: [
-      'Built the Grid Layout system from scratch, enabling flexible widget positioning, resizing, and structured page layouts.',
-      'Engineered a custom drag-and-drop collision-detection algorithm supporting widget movement, resizing, and widget-tree interactions.',
-      'Owned and refactored the Page Builder, improving its architecture and maintainability while introducing new capabilities.',
-      'Developed and standardized reusable frontend components used across multiple Kissflow products.',
-      'Refactored the charting experience with a new library, improving consistency and extensibility across products.',
-      'Recognized with Rockstar Performer award for frontend engineering contributions.'
+      'Built the Grid Layout page builder from scratch, reducing layout configuration time by 50% and empowering non-IT users to build applications.',
+      'Refactored core architecture with React Query (TanStack), improving app speed and data performance by 50%.',
+      'Engineered a drag-and-drop widget tree view with context menu support (copy, paste, delete), reducing design time by 30%.',
+      'Implemented copy-paste in the page builder within a single day, reducing layout creation time by 70%.',
+      'Engineered no-code conditional visibility for widgets, replacing JS logic and reducing JS usage by 40%.',
+      'Added local page-level variables with multiple data types, reducing dependency on global variables.',
+      'Built and maintained a Storybook design system, increasing UI consistency by 60% and cutting dev time across teams.',
+      'Developed an extendable chart component with Apache ECharts, bringing visual consistency across reporting features.',
+      'Implemented right-to-left (RTL) language support across the product, enabling 2 new languages.',
+      'Took end-to-end ownership of the page module, including the data model.'
     ],
-    techStack: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Drag & Drop', 'Design Systems', 'Low-Code/No-Code', 'REST APIs']
+    techStack: ['React', 'TypeScript', 'JavaScript', 'React Query', 'HTML', 'CSS', 'Drag & Drop', 'Storybook', 'Apache ECharts', 'REST APIs']
   }
 ];
 
 export const achievementsData: AchievementItem[] = [
   {
-    id: 'achieve-rockstar',
-    title: 'Rockstar Performer Award',
-    issuer: 'Kissflow Inc.',
-    icon: '🏆',
-    tag: 'HONOR // ARCHITECTURE',
-    description: 'Conferred for outstanding engineering contribution in designing and optimizing the low-code Page Builder grid engine.',
-    metric: 'AWARD'
+    id: 'achieve-star',
+    title: 'Star Performer',
+    issuer: 'Kissflow, 2022',
+    icon: '⭐',
+    tag: 'HONOR // PRODUCT',
+    description: 'Recognized for product-level contributions at Kissflow.',
+    metric: '2022'
   },
   {
-    id: 'achieve-star',
-    title: 'Star Performer Award',
-    issuer: 'Kissflow Inc.',
-    icon: '⭐',
-    tag: 'HONOR // VELOCITY',
-    description: 'Recognized for consistent high-quality feature delivery, rapid production bug triage, and squad-wide mentoring.',
-    metric: 'AWARD'
+    id: 'achieve-rockstar',
+    title: 'Engineering Rockstar',
+    issuer: 'Altius Awards, 2023',
+    icon: '🏆',
+    tag: 'HONOR // ENGINEERING',
+    description: 'Altius Award for standout engineering performance.',
+    metric: '2023'
   },
   {
     id: 'achieve-best-quarter',
     title: 'Best Performer of Quarter',
     issuer: 'Internal Team Recognition, 2024',
     icon: '🥇',
-    tag: 'HONOR // PERFORMANCE',
-    description: 'Recognized as the best performer of the quarter by the team.',
-    metric: 'AWARD'
+    tag: 'HONOR // LEADERSHIP',
+    description: 'Internal recognition for leadership and delivery.',
+    metric: '2024'
   },
   {
     id: 'achieve-a11y',
-    title: 'Enterprise Accessibility Delivery',
-    issuer: 'Freshworks & Kissflow',
+    title: 'Accessibility Certification',
+    issuer: 'Freshworks',
     icon: '♿',
     tag: 'COMPLIANCE // WCAG',
-    description: 'Engineered WCAG 2.1 AA keyboard navigation, screen reader support, and ARIA live regions across primary web widgets.',
-    metric: 'WCAG 2.1 AA'
-  },
-  {
-    id: 'achieve-production',
-    title: 'Full Production Release Ownership',
-    issuer: 'Freshworks & Kissflow',
-    icon: '🚀',
-    tag: 'OPS // RELEASES',
-    description: 'Owned features end to end: release, post-launch monitoring and production debugging.',
-    metric: '[METRIC]'
+    description: 'Delivered comprehensive accessibility support within one month using AI-assisted development, achieving WCAG/WPAT certification.',
+    metric: 'WCAG'
   }
 ];
-
