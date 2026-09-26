@@ -14,12 +14,12 @@ interface HeroSectionProps {
   onScrollNext: () => void;
 }
 
-// Only list signals that can be backed up in an interview. Replace [METRIC] with a real figure or drop the tile.
+// Only list signals that can be backed up in an interview (see the resume PDF).
 const engineeringSignals = [
   { label: 'EXPERIENCE', value: '5+ YEARS' },
   { label: 'SPECIALIZATION', value: 'FRONTEND / REAL-TIME / A11Y' },
   { label: 'PRODUCTS', value: 'ENTERPRISE SAAS' },
-  { label: 'IMPACT', value: '[METRIC] FEATURES SHIPPED' },
+  { label: 'RECOGNITION', value: '3 ENGINEERING AWARDS' },
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onResumeClick, onScrollNext }) => {
@@ -138,7 +138,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onResu
 
               {/* GITHUB */}
               <a
-                href="https://github.com/S-Venkadesh"
+                href="https://github.com/venkadesh"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => soundFx.playClick()}
