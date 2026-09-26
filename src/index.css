@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  --color-arc-cyan: #00F0FF;
+  --color-stark-orange: #FF6B00;
+  --color-quantum-green: #00FF66;
+  --color-void-dark: #030712;
+  --color-panel-dark: #080E1E;
+  
+  --font-orbitron: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+  --font-rajdhani: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --font-share-tech: "Share Tech Mono", ui-monospace, monospace;
+  --font-fira: "Fira Code", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  
+  body {
+    background-color: #030712;
+    color: #E2E8F0;
+    font-family: var(--font-fira);
+    overflow-x: hidden;
+  }
+
+  /* Custom HUD Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030712;
+    border-left: 1px solid rgba(0, 240, 255, 0.1);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.35);
+    border-radius: 0px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00F0FF;
+    box-shadow: 0 0 10px #00F0FF;
+  }
+}
+
+/* Chamfer Polygon Clip-Paths */
+.clip-chamfer {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.clip-chamfer-lg {
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+
+.clip-chamfer-tl-br {
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+.clip-tag {
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.clip-bracket {
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 100%, 0 100%);
+}
+
+/* Sci-fi HUD Glows */
+.hud-glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.35), inset 0 0 10px rgba(0, 240, 255, 0.1);
+}
+
+.hud-glow-cyan-lg {
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.5), inset 0 0 15px rgba(0, 240, 255, 0.15);
+}
+
+.hud-glow-orange {
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.4), inset 0 0 10px rgba(255, 107, 0, 0.1);
+}
+
+.hud-glow-green {
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.4), inset 0 0 10px rgba(0, 255, 102, 0.1);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.7), 0 0 18px rgba(0, 240, 255, 0.4);
+}
+
+.text-glow-orange {
+  text-shadow: 0 0 8px rgba(255, 107, 0, 0.8), 0 0 18px rgba(255, 107, 0, 0.4);
+}
+
+.text-glow-green {
+  text-shadow: 0 0 8px rgba(0, 255, 102, 0.8), 0 0 18px rgba(0, 255, 102, 0.4);
+}
+
+/* Futuristic Scanline Effect */
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0, 240, 255, 0.03) 50%,
+    rgba(0, 240, 255, 0.03)
+  );
+  background-size: 100% 4px;
+}
+
+/* Background Linear Grid */
+.hud-grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hud-grid-bg-dense {
+  background-image: 
+    linear-gradient(to right, rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Custom Keyframe Animations */
+@keyframes spinClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinCounterClockwise {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 15px rgba(0, 240, 255, 0.8)); }
+  50% { opacity: 0.45; filter: drop-shadow(0 0 5px rgba(0, 240, 255, 0.3)); }
+}
+
+@keyframes scanBeam {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+.animate-spin-cw {
+  animation: spinClockwise 25s linear infinite;
+}
+
+.animate-spin-cw-fast {
+  animation: spinClockwise 10s linear infinite;
+}
+
+.animate-spin-ccw {
+  animation: spinCounterClockwise 35s linear infinite;
+}
+
+.animate-spin-ccw-fast {
+  animation: spinCounterClockwise 14s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.animate-scan-beam {
+  animation: scanBeam 8s linear infinite;
+}
+
+@keyframes scrollScan {
+  0% { top: 4px; opacity: 1; }
+  70% { top: 20px; opacity: 0; }
+  100% { top: 20px; opacity: 0; }
+}
+
+.animate-scroll-scan {
+  animation: scrollScan 1.8s ease-in-out infinite;
+}
+
+/* Route transition bar used by the navigation overlay */
+@keyframes routeFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.animate-route-fill {
+  animation: routeFill 0.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-cw, .animate-spin-cw-fast, .animate-spin-ccw, .animate-spin-ccw-fast,
+  .animate-pulse-glow, .animate-scan-beam, .animate-scroll-scan {
+    animation: none;
+  }
+}
