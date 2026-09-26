@@ -66,7 +66,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             <div>
               <h3 className="text-2xl font-bold font-['Orbitron'] text-white">VENKADESH S.</h3>
               <p className="text-[#00F0FF] font-semibold text-sm">Senior Frontend Engineer (5+ Years Experience)</p>
-              <p className="text-slate-400 mt-1">Chennai, India • venkadeshrenugadevi@gmail.com • linkedin.com/in/venkadesh-s</p>
+              <p className="text-slate-400 mt-1">Chennai, India • venkadeshrenugadevi@gmail.com • linkedin.com/in/venkadesh-s-sakthivel</p>
             </div>
             <div className="text-right">
               <span className="px-2 py-1 bg-[#00FF66]/10 border border-[#00FF66]/30 text-[#00FF66] font-bold rounded">
