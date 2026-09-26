@@ -16,7 +16,7 @@ export const AchievementsPanel: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 font-mono">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
         {achievementsData.map((item, idx) => (
           <motion.div
             key={item.id}
