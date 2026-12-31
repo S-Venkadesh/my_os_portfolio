@@ -32,7 +32,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         colors: ['#00F0FF', '#FF6B00', '#00FF66'],
       });
     } catch {
-      // fallback
+      // fallback.
     }
 
     // Compose mailto fallback
