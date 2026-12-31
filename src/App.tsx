@@ -10,12 +10,13 @@ import { ProjectsSection } from './components/projects/ProjectsSection';
 import { ExperienceSection } from './components/experience/ExperienceSection';
 import { PhilosophySection } from './components/philosophy/PhilosophySection';
 import { ContactSection } from './components/contact/ContactSection';
-import { ResumeModal } from './components/ui/ResumeModal';
 import { PageBuilderModal } from './components/projects/PageBuilderModal';
+import { ResumePreviewModal } from './components/ui/ResumePreviewModal';
 import { soundFx } from './utils/sound';
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/venkadesh-s-sakthivel/';
 const GITHUB_URL = 'https://github.com/S-Venkadesh';
+const LEETCODE_URL = 'https://leetcode.com/u/Venkadesh_S/';
 
 // Section commands and their aliases
 const sectionCommands: Record<string, string> = {
@@ -39,6 +40,7 @@ const helpOutput: CliOutput['lines'] = [
   { text: '  resume       view the CV' },
   { text: '  github       open GitHub' },
   { text: '  linkedin     open LinkedIn' },
+  { text: '  leetcode     open LeetCode' },
   { text: '  demo         launch the grid layout demo' },
   { text: '  sound on|off interface sounds' },
   { text: '  clear        clear this output' },
@@ -47,7 +49,7 @@ const helpOutput: CliOutput['lines'] = [
 ];
 
 export function App() {
-  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [isResumePreviewOpen, setIsResumePreviewOpen] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [isGridModalOpen, setIsGridModalOpen] = useState(false);
   const [cliStatusMessage, setCliStatusMessage] = useState('SYS_READY // AWAITING DIRECTIVES');
@@ -67,6 +69,10 @@ export function App() {
   };
 
   const print = (command: string, lines: CliOutput['lines']) => setCliOutput({ command, lines });
+
+  const handleViewResume = () => {
+    setIsResumePreviewOpen(true);
+  };
 
   const handleCommand = (cmd: string) => {
     const cleanCmd = cmd.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -114,13 +120,20 @@ export function App() {
 
       case 'resume':
       case 'cv':
-        setCliStatusMessage('OPENING: RESUME');
-        setIsResumeModalOpen(true);
+        soundFx.playBeep();
+        handleViewResume();
+        setCliStatusMessage('OPENING: RESUME PREVIEW');
+        print(cmd, [{ text: 'Viewing VENKADESH-FE-RESUME.pdf', tone: 'success' }]);
         break;
 
       case 'github':
-      case 'linkedin': {
-        const url = cleanCmd === 'github' ? GITHUB_URL : LINKEDIN_URL;
+      case 'linkedin':
+      case 'leetcode': {
+        const url = cleanCmd === 'github'
+          ? GITHUB_URL
+          : cleanCmd === 'linkedin'
+            ? LINKEDIN_URL
+            : LEETCODE_URL;
         window.open(url, '_blank', 'noopener,noreferrer');
         setCliStatusMessage(`OPENING: ${cleanCmd.toUpperCase()}`);
         print(cmd, [{ text: `Opening ${url}`, tone: 'success' }]);
@@ -170,7 +183,7 @@ export function App() {
       <main className="relative z-10">
         <HeroSection
           onContactClick={() => setIsContactModalOpen(true)}
-          onResumeClick={() => setIsResumeModalOpen(true)}
+          onViewResume={handleViewResume}
           onScrollNext={() => scrollToSection('skills')}
         />
 
@@ -190,7 +203,7 @@ export function App() {
         <ContactSection
           isContactModalOpen={isContactModalOpen}
           setIsContactModalOpen={setIsContactModalOpen}
-          onResumeClick={() => setIsResumeModalOpen(true)}
+          onViewResume={handleViewResume}
         />
       </main>
 
@@ -201,9 +214,9 @@ export function App() {
         output={cliOutput}
       />
 
-      <ResumeModal
-        isOpen={isResumeModalOpen}
-        onClose={() => setIsResumeModalOpen(false)}
+      <ResumePreviewModal
+        isOpen={isResumePreviewOpen}
+        onClose={() => setIsResumePreviewOpen(false)}
       />
 
       <PageBuilderModal

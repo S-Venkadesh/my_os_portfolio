@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Play, Building2, ArrowRight, Target } from 'lucide-react';
+import { Play, Building2, ArrowRight, ExternalLink, Target } from 'lucide-react';
 import type { Project } from '../../data/projectsData';
 import { HudCorners } from '../ui/HudCorners';
 import { StatusBadge } from '../ui/StatusBadge';
@@ -62,9 +62,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
           <span className="text-slate-200">{project.result}</span>
         </div>
 
-        {/* Tech stack */}
+        {/* Tech stack and project capabilities */}
         <div className="flex flex-wrap gap-1.5 mb-6 font-mono text-[11px]">
-          {project.tech.map((t) => (
+          <span className="sr-only">Technologies and capabilities:</span>
+              {project.tech.map((t) => (
             <span
               key={t}
               className="px-2 py-0.5 bg-slate-900 border border-slate-700/80 text-slate-300 rounded group-hover:border-[#00F0FF]/30 transition-colors"
@@ -100,6 +101,19 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
             <Play className="w-3.5 h-3.5 fill-[#FF6B00]" />
             <span>[LAUNCH_GRID_DEMO]</span>
           </button>
+        )}
+
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => soundFx.playClick()}
+            className="px-3.5 py-2 bg-[#00FF66]/10 hover:bg-[#00FF66]/20 border border-[#00FF66]/60 hover:border-[#00FF66] text-[#00FF66] font-bold tracking-wider clip-chamfer transition-all flex items-center justify-center gap-2"
+          >
+            <ExternalLink className="w-3.5 h-3.5" />
+            <span>[OPEN LIVE PROJECT]</span>
+          </a>
         )}
       </div>
     </motion.div>

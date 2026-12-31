@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FileText, Send, ShieldCheck, Zap, ChevronDown } from 'lucide-react';
+import { Code2, FileText, Send, ShieldCheck, Zap, ChevronDown } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from '../ui/Icons';
 import { ArcReactor } from './ArcReactor';
 import { HudCorners } from '../ui/HudCorners';
@@ -10,7 +10,7 @@ import { soundFx } from '../../utils/sound';
 
 interface HeroSectionProps {
   onContactClick: () => void;
-  onResumeClick: () => void;
+  onViewResume: () => void;
   onScrollNext: () => void;
 }
 
@@ -22,7 +22,7 @@ const engineeringSignals = [
   { label: 'RECOGNITION', value: '3 ENGINEERING AWARDS' },
 ];
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onResumeClick, onScrollNext }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onViewResume, onScrollNext }) => {
   return (
     <section id="hero" className="relative min-h-screen pt-16 pb-14 px-4 max-w-7xl mx-auto flex flex-col items-center justify-center">
       {/* HUD System Identification Header */}
@@ -100,16 +100,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onResu
 
             {/* Quick Actions Buttons */}
             <div className="pt-3 flex flex-wrap gap-3 font-mono text-xs">
-              {/* DOWNLOAD_RESUME */}
+              {/* VIEW_CV */}
               <button
                 onClick={() => {
                   soundFx.playClick();
-                  onResumeClick();
+                  onViewResume();
                 }}
                 className="group relative px-4 py-2.5 bg-[#00F0FF]/15 hover:bg-[#00F0FF]/25 border border-[#00F0FF] text-[#00F0FF] font-bold tracking-wider transition-all duration-200 clip-chamfer flex items-center gap-2 hover:shadow-[0_0_15px_rgba(0,240,255,0.4)]"
               >
                 <FileText className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                [DOWNLOAD_RESUME]
+                [VIEW_CV]
               </button>
 
               {/* EXECUTE_CONTACT */}
@@ -146,6 +146,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onResu
               >
                 <GithubIcon className="w-4 h-4 text-[#00FF66]" />
                 <span>[GITHUB]</span>
+              </a>
+
+              {/* LEETCODE */}
+              <a
+                href="https://leetcode.com/u/Venkadesh_S/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => soundFx.playClick()}
+                className="group px-3 py-2.5 bg-slate-900/80 hover:bg-slate-800 border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-white transition-all clip-chamfer flex items-center gap-1.5"
+              >
+                <Code2 className="w-4 h-4 text-[#FF6B00]" />
+                <span>[LEETCODE]</span>
               </a>
             </div>
           </div>
