@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, FileText, MapPin, Terminal } from 'lucide-react';
+import { Code2, Mail, FileText, MapPin, Terminal } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from '../ui/Icons';
 import { ContactModal } from './ContactModal';
 import { HudCorners } from '../ui/HudCorners';
@@ -9,13 +9,13 @@ import { soundFx } from '../../utils/sound';
 interface ContactSectionProps {
   isContactModalOpen: boolean;
   setIsContactModalOpen: (open: boolean) => void;
-  onResumeClick: () => void;
+  onViewResume: () => void;
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
   isContactModalOpen,
   setIsContactModalOpen,
-  onResumeClick,
+  onViewResume,
 }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -132,16 +132,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               <span className="text-[10px] font-normal text-slate-400">Code repositories & experiments</span>
             </a>
 
-            {/* [DOWNLOAD_CV] */}
+            {/* [LEETCODE_PROFILE] */}
+            <a
+              href="https://leetcode.com/u/Venkadesh_S/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => soundFx.playClick()}
+              className="p-4 bg-slate-900/90 hover:bg-slate-850 border border-slate-700 hover:border-[#FF6B00]/60 text-slate-200 font-bold tracking-wider rounded clip-chamfer transition-all flex flex-col items-center justify-center gap-2 text-center group"
+            >
+              <Code2 className="w-6 h-6 text-[#FF6B00] group-hover:scale-110 transition-transform" />
+              <span>[LEETCODE_PROFILE]</span>
+              <span className="text-[10px] font-normal text-slate-400">Problem-solving profile</span>
+            </a>
+
+            {/* [VIEW_CV] */}
             <button
               onClick={() => {
                 soundFx.playClick();
-                onResumeClick();
+                onViewResume();
               }}
               className="p-4 bg-[#FF6B00]/15 hover:bg-[#FF6B00]/25 border border-[#FF6B00] text-[#FF6B00] font-bold tracking-wider rounded clip-chamfer transition-all flex flex-col items-center justify-center gap-2 text-center group hover:shadow-[0_0_15px_rgba(255,107,0,0.4)]"
             >
               <FileText className="w-6 h-6 group-hover:scale-110 transition-transform" />
-              <span>[DOWNLOAD_CV]</span>
+              <span>[VIEW_CV]</span>
               <span className="text-[10px] font-normal text-slate-400">PDF Dossier & resume</span>
             </button>
           </div>

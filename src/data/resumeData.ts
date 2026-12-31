@@ -1,8 +1,8 @@
-// Mirrors public/Venkadesh-Sakthivel-Resume.pdf. Keep both in sync when the resume changes.
+// The downloadable CV served from the public directory.
 // Text wrapped in **double asterisks** is rendered bold, as in the PDF.
 
-export const RESUME_PDF_URL = '/Venkadesh-Sakthivel-Resume.pdf';
-export const RESUME_PDF_FILENAME = 'Venkadesh-Sakthivel-Resume.pdf';
+export const RESUME_PDF_URL = '/VENKADESH-FE-RESUME.pdf';
+export const RESUME_PDF_FILENAME = 'VENKADESH-FE-RESUME.pdf';
 
 export const resumeData = {
   name: 'Venkadesh Sakthivel',
