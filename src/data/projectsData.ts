@@ -1,5 +1,5 @@
 // Mission log / case-study content.
-// Results and metrics come from public/Venkadesh-Sakthivel-Resume.pdf. Only add numbers you can defend in an interview.
+// Results and metrics come from public/VENKADESH-FE-RESUME.pdf. Only add numbers you can defend in an interview.
 
 export interface Project {
   id: string;
@@ -15,8 +15,9 @@ export interface Project {
   approach: string[];
   result: string;
   metrics: { label: string; value: string }[];
-  category: 'WIDGET' | 'ENGINE' | 'PERFORMANCE' | 'ACCESSIBILITY' | 'DESIGN_SYSTEM';
+  category: 'WIDGET' | 'ENGINE' | 'PERFORMANCE' | 'ACCESSIBILITY' | 'DESIGN_SYSTEM' | 'PERSONAL';
   hasInteractiveDemo?: boolean;
+  liveUrl?: string;
 }
 
 export const projectsData: Project[] = [
@@ -199,5 +200,46 @@ export const projectsData: Project[] = [
       { label: 'NEW LANGUAGES', value: '2' },
       { label: 'POTENTIAL USERS', value: '1000+' }
     ]
+  },
+  {
+    id: 'proj-09',
+    mission: 'MISSION_09',
+    title: 'Roomie Ledger',
+    codename: 'PROJECT_ROOMIE_LEDGER',
+    role: 'Frontend Developer',
+    org: 'Personal Project',
+    focus: ['ROOMMATE EXPENSES', 'SHARED GROUPS', 'LEDGER'],
+    tech: ['Shared expense tracking', 'Group ledger', 'Responsive web app'],
+    category: 'PERSONAL',
+    liveUrl: 'https://roomie-ledger-wine.vercel.app/groups',
+    summary: 'A shared ledger experience for roommates to organize group expenses and keep track of household spending.',
+    problem: 'Roommates need a common place to record shared expenses and review them as a group.',
+    approach: [
+      'Organize shared ledger activity around roommate groups.',
+      'Provide a deployed web experience for reviewing group expenses.'
+    ],
+    result: 'A group-based ledger for keeping shared roommate expenses together.',
+    metrics: []
+  },
+  {
+    id: 'proj-10',
+    mission: 'MISSION_10',
+    title: 'Responsive Rich Text Todo',
+    codename: 'PROJECT_RICH_TEXT_TODO',
+    role: 'Frontend Developer',
+    org: 'Personal Project',
+    focus: ['RICH TEXT EDITING', 'TODO MANAGEMENT', 'RESPONSIVE UI'],
+    tech: ['Rich text editor', 'Task management', 'Responsive web app'],
+    category: 'PERSONAL',
+    liveUrl: 'https://atlys-feed-application.vercel.app/',
+    summary: 'A responsive todo and feed experience with a rich-text composer for creating and sharing formatted content.',
+    problem: 'Task and feed interfaces need to make composing, organizing and reading content work across screen sizes.',
+    approach: [
+      'Provide a rich-text composer for creating formatted content.',
+      'Present posts in a feed alongside a todo-oriented workflow.',
+      'Adapt the experience for responsive layouts.'
+    ],
+    result: 'A deployed responsive rich-text todo and feed experience.',
+    metrics: []
   }
 ];
