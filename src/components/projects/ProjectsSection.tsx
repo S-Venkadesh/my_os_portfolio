@@ -26,14 +26,14 @@ export const ProjectsSection: React.FC = () => {
         <div className="flex items-center gap-2 text-xs text-[#00F0FF]">
           <StatusBadge variant="cyan">[02 // MISSION_LOG]</StatusBadge>
           <span className="text-slate-500">//</span>
-          <span className="text-slate-400 text-[11px]">CASE STUDIES</span>
+          <span className="text-slate-400 text-[11px]">CASE STUDIES & PERSONAL BUILDS</span>
         </div>
 
         <h2 className="mt-2 text-2xl sm:text-3xl md:text-4xl font-['Orbitron'] font-bold text-white tracking-wide">
           REAL SYSTEMS. REAL PROBLEMS. REAL IMPACT.
         </h2>
         <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
-          <TypewriterText text="Production work from Freshworks and Kissflow. Open a mission for the problem, approach and result." speed={20} />
+          <TypewriterText text="Production work and personal projects. Open a mission for the problem, approach and result, or launch a live project." speed={20} />
         </p>
       </div>
 

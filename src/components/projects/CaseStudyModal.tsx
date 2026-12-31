@@ -85,7 +85,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
             </ul>
           </Panel>
 
-          <Panel label="ENGINEERING" accent="text-slate-300">
+          <Panel label="TECH / CAPABILITIES" accent="text-slate-300">
             <div className="flex flex-wrap gap-1.5">
               {project.tech.map((t) => (
                 <span key={t} className="px-2 py-0.5 bg-slate-900 border border-slate-700 text-slate-300 rounded text-[11px]">

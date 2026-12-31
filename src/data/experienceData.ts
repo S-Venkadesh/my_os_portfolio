@@ -1,4 +1,4 @@
-// Source of truth: public/Venkadesh-Sakthivel-Resume.pdf (see src/data/resumeData.ts).
+// Source of truth: public/VENKADESH-FE-RESUME.pdf (see src/data/resumeData.ts).
 
 export interface ExperienceMission {
   id: string;
