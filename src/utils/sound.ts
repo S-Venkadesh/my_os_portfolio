@@ -1,154 +1,143 @@
-// Web Audio API Synthesizer for J.A.R.V.I.S. HUD Sound Effects
-// Zero external audio assets required; dynamic, ultra-crisp audio synthesis
+const SOUND_PREFERENCE_KEY = 'nature-portfolio-sound-muted';
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
-  private isMuted: boolean = true; // Muted by default to respect browser autoplay
+  private isMuted = false;
 
   constructor() {
-    // Initialized on first user interaction
+    if (typeof window === 'undefined') return;
+    try {
+      this.isMuted = window.localStorage.getItem(SOUND_PREFERENCE_KEY) === 'true';
+    } catch {
+      this.isMuted = false;
+    }
   }
 
   private getContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (AudioCtx) {
-        this.ctx = new AudioCtx();
-      }
+      if (AudioCtx) this.ctx = new AudioCtx();
     }
-    if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume();
-    }
+    if (this.ctx?.state === 'suspended') void this.ctx.resume();
     return this.ctx;
+  }
+
+  private rememberPreference() {
+    try {
+      window.localStorage.setItem(SOUND_PREFERENCE_KEY, String(this.isMuted));
+    } catch {
+      // Audio preferences remain available for the current page session.
+    }
   }
 
   public toggleMute(): boolean {
     this.isMuted = !this.isMuted;
-    if (!this.isMuted) {
-      this.playPowerUp();
-    }
+    this.rememberPreference();
+    if (!this.isMuted) this.playPowerUp();
     return this.isMuted;
   }
 
   public setMuted(muted: boolean) {
     this.isMuted = muted;
+    this.rememberPreference();
   }
 
   public getMuted(): boolean {
     return this.isMuted;
   }
 
-  // Micro high-tech click
+  // A brief, quiet glass-and-leaf chime for pointer hover.
+  public playHover() {
+    if (this.isMuted) return;
+    try {
+      const ctx = this.getContext();
+      if (!ctx) return;
+      const tone = ctx.createOscillator();
+      const gain = ctx.createGain();
+      tone.type = 'sine';
+      tone.frequency.setValueAtTime(710, ctx.currentTime);
+      tone.frequency.exponentialRampToValueAtTime(540, ctx.currentTime + 0.055);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.018, ctx.currentTime + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.065);
+      tone.connect(gain);
+      gain.connect(ctx.destination);
+      tone.start();
+      tone.stop(ctx.currentTime + 0.07);
+    } catch {
+      // Audio may be unavailable or blocked by the browser.
+    }
+  }
+
+  // A warm, low wooden tap with a soft high-frequency edge.
   public playClick() {
     if (this.isMuted) return;
     try {
       const ctx = this.getContext();
       if (!ctx) return;
 
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
+      const body = ctx.createOscillator();
+      const bodyGain = ctx.createGain();
+      body.type = 'sine';
+      body.frequency.setValueAtTime(185, ctx.currentTime);
+      body.frequency.exponentialRampToValueAtTime(108, ctx.currentTime + 0.075);
+      bodyGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      bodyGain.gain.exponentialRampToValueAtTime(0.052, ctx.currentTime + 0.006);
+      bodyGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.09);
+      body.connect(bodyGain);
+      bodyGain.connect(ctx.destination);
+      body.start();
+      body.stop(ctx.currentTime + 0.095);
 
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(2200, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(800, ctx.currentTime + 0.04);
-
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + 0.05);
+      const tick = ctx.createOscillator();
+      const tickGain = ctx.createGain();
+      tick.type = 'triangle';
+      tick.frequency.setValueAtTime(620, ctx.currentTime);
+      tick.frequency.exponentialRampToValueAtTime(350, ctx.currentTime + 0.025);
+      tickGain.gain.setValueAtTime(0.012, ctx.currentTime);
+      tickGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.035);
+      tick.connect(tickGain);
+      tickGain.connect(ctx.destination);
+      tick.start();
+      tick.stop(ctx.currentTime + 0.04);
     } catch {
-      // Audio context might be restricted
+      // Audio may be unavailable or blocked by the browser.
     }
   }
 
-  // Subsystem confirmation beep
-  public playBeep() {
-    if (this.isMuted) return;
-    try {
-      const ctx = this.getContext();
-      if (!ctx) return;
-
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(1200, ctx.currentTime);
-      osc.frequency.setValueAtTime(1600, ctx.currentTime + 0.04);
-
-      gain.gain.setValueAtTime(0.06, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + 0.11);
-    } catch {
-      // ignore
-    }
-  }
-
-  // Stark Arc Reactor Power Surge
+  // A soft two-note confirmation when sound is enabled.
   public playPowerUp() {
     if (this.isMuted) return;
     try {
       const ctx = this.getContext();
       if (!ctx) return;
-
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(180, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.35);
-
-      gain.gain.setValueAtTime(0.01, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.08, ctx.currentTime + 0.15);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + 0.42);
+      [523.25, 659.25].forEach((frequency, index) => {
+        const start = ctx.currentTime + index * 0.075;
+        const tone = ctx.createOscillator();
+        const gain = ctx.createGain();
+        tone.type = 'sine';
+        tone.frequency.setValueAtTime(frequency, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.025, start + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.15);
+        tone.connect(gain);
+        gain.connect(ctx.destination);
+        tone.start(start);
+        tone.stop(start + 0.16);
+      });
     } catch {
-      // ignore
+      // Audio may be unavailable or blocked by the browser.
     }
   }
 
-  // HUD Glitch chirp
+  public playBeep() {
+    this.playHover();
+  }
+
   public playGlitch() {
-    if (this.isMuted) return;
-    try {
-      const ctx = this.getContext();
-      if (!ctx) return;
-
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(450, ctx.currentTime);
-      osc.frequency.setValueAtTime(2400, ctx.currentTime + 0.02);
-      osc.frequency.setValueAtTime(320, ctx.currentTime + 0.05);
-
-      gain.gain.setValueAtTime(0.05, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + 0.09);
-    } catch {
-      // ignore
-    }
+    this.playClick();
   }
 }
 
 export const soundFx = new SoundEngine();
-
